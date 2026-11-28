@@ -14,6 +14,7 @@
     ricerca kill <id> --step critic|measure|user --reason R
                                 chiude l'idea; resta nel registro
     ricerca status              ogni idea, a che punto è, e i conti
+    ricerca pagina [--port P]   la pagina delle idee e del registro, in sola lettura (127.0.0.1:8001)
 
 Quello che un agente legge in un prompt è una richiesta; quello che questi comandi rifiutano
 è un muro. Il verdetto sulla strategia non è qui: è di /lab e della pipeline.
@@ -173,6 +174,9 @@ def main():
     p.add_argument("--reason", required=True)
     p.set_defaults(fn=cmd_kill)
     sub.add_parser("status").set_defaults(fn=cmd_status)
+    p = sub.add_parser("pagina")
+    p.add_argument("--port", type=int, default=8001)
+    p.set_defaults(fn=lambda a: __import__("ricerca.pagina", fromlist=["serve"]).serve(a.port))
     a = ap.parse_args()
     a.fn(a)
 
