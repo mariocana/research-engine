@@ -9,7 +9,7 @@
                                 Rifiuta se trova una nostra misura; elenca i numeri di
                                 performance da controllare a mano
     ricerca measure <id>        registra idee/<id>/misura.json (scritto da
-                                `python3 -m motore.misura <id> --json`): uno sguardo contato.
+                                `python3 -m backtest_engine.misura <id> --json`): uno sguardo contato.
                                 Rifiutata oltre il tetto mensile; stampa SOPRA / SOTTO SOGLIA
     ricerca kill <id> --step critic|measure|user --reason R
                                 chiude l'idea; resta nel registro
@@ -30,7 +30,7 @@ from ricerca.perimetro import DEFAULT_DESTINATION, load_perimeter, this_month
 from ricerca.registry import Registry
 
 LAB = Path(__file__).resolve().parents[3]
-IDEE = LAB / "ricerca" / "idee"
+IDEE = LAB / "research-engine" / "idee"
 
 HYPOTHESIS_TEMPLATE = """# {id}
 
@@ -67,20 +67,20 @@ def _dir(idea: str) -> Path:
 def cmd_idea(a):
     d = _dir(a.id)
     if d.exists():
-        sys.exit(f"ricerca/idee/{a.id} esiste già")
+        sys.exit(f"research-engine/idee/{a.id} esiste già")
     outside = load_perimeter().check_idea(a.horizon, a.market, a.destination)
     if outside:
         sys.exit("fuori dal perimetro:\n  " + "\n  ".join(outside))
     Registry().register_idea(a.id, a.title, a.door, a.parent, a.horizon, a.market, a.destination)   # rifiuta prima di scrivere
     d.mkdir(parents=True)
     (d / "hypothesis.md").write_text(HYPOTHESIS_TEMPLATE.format(id=a.id))
-    print(f"idea {a.id} registrata ({a.door}, {a.horizon}, {a.market}, {a.destination}); creato ricerca/idee/{a.id}/hypothesis.md")
+    print(f"idea {a.id} registrata ({a.door}, {a.horizon}, {a.market}, {a.destination}); creato research-engine/idee/{a.id}/hypothesis.md")
 
 
 def cmd_fonti(a):
     d = _dir(a.id) / "fonti"
     if not d.exists():
-        print(f"ricerca/idee/{a.id}/fonti non esiste: nessuna fonte da controllare")
+        print(f"research-engine/idee/{a.id}/fonti non esiste: nessuna fonte da controllare")
         return
     nostre, numeri, non_letti = scan(d)
     corta = lambda r: r if len(r) <= 150 else r[:147] + "..."
@@ -104,7 +104,7 @@ def cmd_fonti(a):
 def cmd_measure(a):
     f = _dir(a.id) / "misura.json"
     if not f.exists():
-        sys.exit(f"manca ricerca/idee/{a.id}/misura.json: lancia prima la misura con --json")
+        sys.exit(f"manca research-engine/idee/{a.id}/misura.json: lancia prima la misura con --json")
     per, reg = load_perimeter(), Registry()
     month = reg.ideas_first_measured_in(this_month())
     if a.id not in month and len(month) >= per.misura.idee_al_mese_max:

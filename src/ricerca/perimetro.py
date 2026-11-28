@@ -1,4 +1,4 @@
-"""The research desk's perimeter: ricerca/perimetro.yaml, read by agents and enforced here.
+"""The research desk's perimeter: research-engine/perimetro.yaml, read by agents and enforced here.
 
 What an agent is told in a prompt is a request; what this module refuses is a wall. So the
 parts of the perimeter that can be checked are checked in code: which horizons are open,
