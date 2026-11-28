@@ -12,7 +12,7 @@ orizzonti:
     attivo: true
     cosa: "entra ed esce nella stessa sessione"
     flat_a_fine_giornata: true
-    misura: motore                  # backtest_engine/, barre da 1 minuto
+    misura: motore                  # backtest-engine/, barre da 1 minuto
   daily:
     attivo: false
     cosa: "decide una volta al giorno, tiene da uno a pochi giorni, anche overnight"

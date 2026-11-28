@@ -9,7 +9,7 @@
                                 Rifiuta se trova una nostra misura; elenca i numeri di
                                 performance da controllare a mano
     ricerca measure <id>        registra idee/<id>/misura.json (scritto da
-                                `python3 -m backtest_engine.misura <id> --json`): uno sguardo contato.
+                                `python3 backtest-engine/misura.py <id> --json`): uno sguardo contato.
                                 Rifiutata oltre il tetto mensile; stampa SOPRA / SOTTO SOGLIA
     ricerca kill <id> --step critic|measure|user --reason R
                                 chiude l'idea; resta nel registro
