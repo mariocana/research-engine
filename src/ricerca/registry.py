@@ -17,6 +17,10 @@ Voci:
             tornare con altre parole
   note      qualunque cosa cambi come si legge un risultato (uno sguardo di troppo, un bug)
 
+Dal 29/11/2026 il registro vive nel Lab (backtest-engine/lab, Postgres): trials.jsonl e
+prova_impianto.jsonl sono congelati da un file `<nome>.congelato` accanto, e ogni scrittura qui
+viene rifiutata. Le due catene sono state importate nel Lab con gli stessi hash.
+
 Le prime tre righe del file (spec, note, run) sono della fabbrica Hyperliquid, chiusa il
 12/11/2026: il verdetto su reversal_v1. Restano perché la catena non si riscrive.
 """
@@ -67,7 +71,14 @@ class Registry:
                 raise RegistryError(f"la voce {i} è stata modificata dopo essere stata scritta")
             prev = e["hash"]
 
+    @property
+    def congelato(self) -> Path:
+        """Il marcatore accanto al file: se c'è, la catena non si allunga più qui."""
+        return self.path.with_name(self.path.name + ".congelato")
+
     def _append(self, kind: str, body: dict) -> dict:
+        if self.congelato.exists():
+            raise RegistryError(f"registro congelato: {self.congelato.read_text().strip()}")
         self.verify()                                   # mai allungare una catena rotta
         es = self.entries()
         entry = {"seq": len(es), "ts": datetime.now(timezone.utc).isoformat(), "kind": kind,

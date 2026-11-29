@@ -81,3 +81,19 @@ def test_una_riga_tolta_rompe_la_catena(r):
 def test_il_registro_vero_ha_la_catena_intatta():
     """Le prime righe sono della fabbrica Hyperliquid chiusa il 12/11/2026: devono restare leggibili."""
     Registry(REGISTRY_PATH).verify()
+
+
+def test_un_registro_congelato_non_si_allunga(r):
+    r.register_idea("prima", "prima del congelamento", "user")
+    r.congelato.write_text("il registro vive nel Lab")
+    with pytest.raises(RegistryError, match="congelato: il registro vive nel Lab"):
+        r.register_idea("dopo", "dopo il congelamento", "user")
+    with pytest.raises(RegistryError, match="congelato"):
+        r.note(None, "anche una nota")
+    assert r.ideas() == ["prima"]
+    r.verify()                                          # leggere e verificare si può ancora
+
+
+def test_i_registri_veri_sono_congelati():
+    for nome in ("trials.jsonl", "prova_impianto.jsonl"):
+        assert Registry(REGISTRY_PATH.with_name(nome)).congelato.exists(), nome
