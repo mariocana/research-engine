@@ -1,4 +1,4 @@
-# Il perimetro del desk di ricerca (docs/desk_ricerca.md).
+# Il perimetro del desk di ricerca (.claude/skills/ricerca/desk_ricerca.md).
 #
 # Lo leggono gli agenti, per sapere cosa cercare e cosa scartare, e il codice, che rifiuta
 # quello che sta fuori: `ricerca idea` non registra un'idea su un orizzonte spento o su un

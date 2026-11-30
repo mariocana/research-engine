@@ -1,4 +1,4 @@
-"""I comandi del desk di ricerca. Li chiama la skill /ricerca; il disegno è in docs/desk_ricerca.md.
+"""I comandi del desk di ricerca. Li chiama la skill /ricerca; il disegno è in .claude/skills/ricerca/desk_ricerca.md.
 
     ricerca idea <id> --title T --door user|researcher --horizon H --market M
                  [--destination prop|live] [--parent ID]
