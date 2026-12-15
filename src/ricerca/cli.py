@@ -3,7 +3,7 @@
     ricerca idea <id> --title T --door user|researcher --horizon H --market M
                  [--destination prop|live] [--parent ID]
                                 un'idea esiste: una cartella in idee/ e una riga nel registro.
-                                Rifiutata se è fuori dal perimetro di perimetro.yaml. La
+                                Rifiutata se è fuori dal perimetro. La
                                 destinazione (prop se non la dici) decide i minimi della misura
     ricerca fonti <id>          il muro: cosa c'è in idee/<id>/fonti/ prima che un agente la legga.
                                 Rifiuta se trova una nostra misura; elenca i numeri di
@@ -110,7 +110,7 @@ def cmd_measure(a):
     month = reg.ideas_first_measured_in(this_month())
     if a.id not in month and len(month) >= per.misura.idee_al_mese_max:
         sys.exit(f"tetto mensile raggiunto: {len(month)} idee misurate questo mese "
-                 f"(massimo {per.misura.idee_al_mese_max} in perimetro.yaml). L'idea aspetta il mese prossimo.")
+                 f"(massimo {per.misura.idee_al_mese_max} nel perimetro). L'idea aspetta il mese prossimo.")
     metrics = json.loads(f.read_text())
     reg.record_measure(a.id, metrics)
     dest = reg.destination(a.id) or DEFAULT_DESTINATION
@@ -156,10 +156,10 @@ def main():
     p.add_argument("id")
     p.add_argument("--title", required=True)
     p.add_argument("--door", required=True, choices=("user", "researcher"))
-    p.add_argument("--horizon", required=True, help="intraday, daily, swing: acceso in perimetro.yaml")
-    p.add_argument("--market", required=True, help="un mercato con dati in perimetro.yaml")
+    p.add_argument("--horizon", required=True, help="intraday, daily, swing: acceso nel perimetro")
+    p.add_argument("--market", required=True, help="un mercato con dati nel perimetro")
     p.add_argument("--destination", default=DEFAULT_DESTINATION,
-                   help="prop o live, come in perimetro.yaml: decide i minimi della misura")
+                   help="prop o live, come nel perimetro: decide i minimi della misura")
     p.add_argument("--parent")
     p.set_defaults(fn=cmd_idea)
     p = sub.add_parser("fonti")

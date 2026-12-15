@@ -1,4 +1,5 @@
-"""The research desk's perimeter: research-engine/perimetro.yaml, read by agents and enforced here.
+"""The research desk's perimeter, enforced here (legacy CLI): since 15/12/2026 the perimeter that rules is the Lab's
+`perimetro` setting; this module only reads the historical seed backtest-engine/lab/semi/perimetro_v1_2026-11-30.yaml.
 
 What an agent is told in a prompt is a request; what this module refuses is a wall. So the
 parts of the perimeter that can be checked are checked in code: which horizons are open,
@@ -14,7 +15,8 @@ import yaml
 from pydantic import BaseModel, Field
 
 MICRO = 10          # motore.misura reports media_per_trade per full contract
-PERIMETRO_PATH = Path(__file__).resolve().parents[2] / "perimetro.yaml"
+PERIMETRO_PATH = (Path(__file__).resolve().parents[3] / "backtest-engine" / "lab" / "semi"
+                  / "perimetro_v1_2026-11-30.yaml")   # seed storico: il perimetro vero è nel Lab
 
 
 class Horizon(BaseModel):
@@ -60,12 +62,12 @@ class Perimeter(BaseModel):
         if h is None:
             out.append(f"orizzonte {horizon!r} sconosciuto: {sorted(self.orizzonti)}")
         elif not h.attivo:
-            out.append(f"orizzonte {horizon!r} spento in perimetro.yaml")
+            out.append(f"orizzonte {horizon!r} spento nel perimetro")
         elif h.misura is None:
             out.append(f"orizzonte {horizon!r} acceso ma senza una misura: non si puo giudicare")
         m = self.mercati.get(market)
         if m is None:
-            out.append(f"mercato {market!r} non in perimetro.yaml: {sorted(self.mercati)}")
+            out.append(f"mercato {market!r} non nel perimetro: {sorted(self.mercati)}")
         elif not m.dati:
             out.append(f"mercato {market!r}: mancano i dati nel lake")
         return out
