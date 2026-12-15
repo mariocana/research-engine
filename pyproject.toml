@@ -1,7 +1,7 @@
 [tool.poetry]
 name = "ricerca"
 version = "0.2.0"
-description = "Il desk di ricerca: il perimetro, il registro delle idee e i comandi che la skill /ricerca chiama"
+description = "Il desk di ricerca: il registro delle idee (congelato) e i comandi che la skill /ricerca chiama"
 authors = ["mariocana"]
 packages = [{ include = "ricerca", from = "src" }]
 
