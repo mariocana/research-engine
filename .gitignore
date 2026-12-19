@@ -3,6 +3,7 @@ __pycache__/
 poetry.lock
 .venv/
 /idee
+/biblioteca
 
 # macOS
 .DS_Store
